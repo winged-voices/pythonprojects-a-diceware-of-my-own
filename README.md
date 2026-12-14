@@ -19,24 +19,28 @@ So first:
    
    *Why not? I have gripes and I might as well get practice with strings. So: extract approximately 8000 (7777, but might as well pull extras and assume some won't survive data cleaning) unique words from whatever texts I choose.*
    *Ideally, this would allow me to clean up some issues:*
-   - Need stricter rules about capitalization and possessives *(do I want capitals since there will be names in there? Do I want everything lowercase since it'll probably strip caps to scan anyway? Do possessives introduce automatic special characters or are they just asking for loss of unique bits if they duplicate the non-possessive?)*
+   - Need stricter rules about capitalization and possessives
+      - *(do I want capitals since there will be names in there? Do I want everything lowercase since it'll probably strip caps to scan anyway? Do possessives introduce automatic special characters or are they just asking for loss of unique bits if they duplicate the non-possessive?)*
      - similarly: hyphenated words *(similar to possessives: add special character vs potential duplication)* and similar words *(through and thorough, breath and breathe - things that could get mistyped easily)* 
-   - Should set a min/max char length or passkeys end up too long *(or at least for a certain number of words to let some long weird words through...?)*
+   - Should set a min/max char length or passkeys end up too long
+      - *(or at least for a certain number of words to let some long weird words through...?)*
    - (?) Filter with a slight preference for words that are used above average dictionary frequency in the text *(eg: if it was LOTR, things like "Nazgul" or "hobbit" which are present way over their standard frequency in just...writing, for obvious reasons)*
-       - This is another if/then choice: 
-         - Having ***mainly*** genre-specific words is breaking randomness, kinda; it's not hard to figure out my favorite books, so I ***want*** plenty of things like "her" and "by" or more complex but any-genre words like "dire" or "adjacent"
+       - This is another Choice:  
+         - Having ***mainly*** genre-specific words is breaking randomness, kinda; it's not hard to figure out my favorite books, so I ***want*** plenty of things like "her" and "by" or more complex but generic words like "dire" or "adjacent"
          - ***Buuut*** the whole point of not using the regular list is that this is both more memorable and more fun.
-        - *Perhaps we'll cross this bridge when I learn if I can even do this part without just running it through an AI -- because if I wanted to vibe code this it would take me 30 seconds. That's not the point.*
+        - Perhaps we'll cross this bridge when I learn if I can even *do* this part. Without running it through an AI, because the whole point of the project is to *not* vibe code. It's the reference to a statistical norm that makes me think probably not but...?
 
 2. ***Construct* the actual list**
    
-     *I.e., put the words in a csv, or at least comma separate them. OR, if it's easier, make the code associate a randomized version of the list with values (first word = 11111, last word = 66666, etc) and then store the map somewhere. It doesn't have to be something I can read as long as it's something many other tools can read.*
+      *i.e., put the words in a csv, or at least comma separate them.*
 
-3. **Randomize 5d6 rolls x (whatever # I decide on. What is it now, 6?) **
+      *OR, if it's easier, make the code associate a randomized version of the list with values (first word = 11111, last word = 66666, etc) and then store the map somewhere; it doesn't have to be something I can easily parse **myself** as long as I can access it and it's something many available things can play with.*
+
+4. **Randomize 5d6 rolls x (whatever # I decide on. What is it now, 6?)**
 
      *Yes, I know real dice are better, but part of the goal here is learning how to do different things.*
 
-4. **Take roll results in order and find the word each one indicates.
+5. **Take roll results in order and find the word each one indicates.**
     - If I have time/patience, learn how to make it find the permutations of the dice rolls (12345, 13245, 13254, etc) and list those.
       *Minutely less random, more fun to see the options - and it means I'm not tempted to cherrypick word by word myself - they're only as altered as pulling 5 dice roll results from a hat and arranging them randomly on a table*.</details>
   
@@ -51,7 +55,7 @@ Sources recommended were mainly the main Python docs and Real Python. I'm sure t
 
 1. **Strip Punctuation and Caps and Split Text into Words**:
    - `open()` and similar for file handling
-   -  Strings (`.lower()`, .split()` particularly) 
+   -  Strings (`.lower()`, .split()` in particular) 
    -  Regex (`re`) to get rid of punctuation 
 
 2. **Finding Unique Words and Filtering by Length/Frequency**
@@ -61,17 +65,17 @@ Sources recommended were mainly the main Python docs and Real Python. I'm sure t
 
 3. **Enumerating:** 
    - ... `enumerate()` (*:O*) which loops over a list and gives #/word 
-   - `(dict)` for storing (number: word) values 
+   - `(dict)` for storing `number: word` key/value pairs 
 
 4. **Safe Random Numbers**
    - `secrets` NOT `random` - as that's for cryptography and is made to be safe for this kind of thing
-     - secrets.randbelow rolls index #s
-     - secrets.choice can pick at random from a list (which is cool but doesn't teach me how to roll dice...which is kind of cool to know how to do.)  
+     - `secrets.randbelow` rolls index #s
+     - `secrets.choice` can pick at random from a list (*which is cool but doesn't teach me how to roll dice...which is kind of cool to know how to do and I feel like useful in other applications of random numbers*.)  
 
 **QUIZ: Tiny Version**: 
 - Hardcode a ***short*** paragraph as a string and print out a clean list of lowercase words with no punctuation
 - Filter so only words between `(min_length)` and `(max_length)` are kept (etc as desired)
-- Turn the filtered keys into #'d dictionary
+- Turn the filtered keys into #ed dictionary
 - Write a `for` loop that runs x times for x words in your passphrase, generating a random number each time and using `join()` to put the words into a phrase.
 </details>
 
