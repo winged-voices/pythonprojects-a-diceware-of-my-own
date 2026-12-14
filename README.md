@@ -14,11 +14,11 @@ Hopefully the repo will keep me accountable enough to do it while also encouragi
 So first: 
 <details><summary>
 <h3> Break Project Into Steps </h3><br>
-<h4> What the code needs to do: </h4></summary>
+<h4><i>What the code needs to do (click to view):</i></h4></summary>
 1. **Get new words for a list:**
    
-    *Why not? I have gripes and I might as well get practice with strings. So: extract approximately 8000 (7777, but might as well pull extras and assume some won't survive data cleaning) unique words from whatever texts I choose.
-   Ideally, this would allow me to clean up some issues:*
+   *Why not? I have gripes and I might as well get practice with strings. So: extract approximately 8000 (7777, but might as well pull extras and assume some won't survive data cleaning) unique words from whatever texts I choose.*
+   *Ideally, this would allow me to clean up some issues:*
    - Need stricter rules about capitalization and possessives *(do I want capitals since there will be names in there? Do I want everything lowercase since it'll probably strip caps to scan anyway? Do possessives introduce automatic special characters or are they just asking for loss of unique bits if they duplicate the non-possessive?)*
      - similarly: hyphenated words *(similar to possessives: add special character vs potential duplication)* and similar words *(through and thorough, breath and breathe - things that could get mistyped easily)* 
    - Should set a min/max char length or passkeys end up too long *(or at least for a certain number of words to let some long weird words through...?)*
@@ -37,13 +37,14 @@ So first:
      *Yes, I know real dice are better, but part of the goal here is learning how to do different things.*
 
 4. **Take roll results in order and find the word each one indicates.
-    - *If I have time/patience, learn how to make it find the permutations of the dice rolls (12345, 13245, 13254, etc) and list those. Minutely less random, more fun to see the options - and it means I'm not tempted to cherrypick word by word myself - they're only as altered as pulling 5 dice roll results from a hat and arranging them randomly on a table*.</details>
+    - If I have time/patience, learn how to make it find the permutations of the dice rolls (12345, 13245, 13254, etc) and list those.
+      *Minutely less random, more fun to see the options - and it means I'm not tempted to cherrypick word by word myself - they're only as altered as pulling 5 dice roll results from a hat and arranging them randomly on a table*.</details>
   
 ***
 
 <details><summary>
  <h3>Modules or Something</h3> <br>
-<h4>*What I Need to Learn*</h4>
+<h4><i>What I Need to Learn (click to expand):</i></h4>
 </summary>
 Yeah yeah, this part I consulted one of the AIs for. Because I haven't learned it yet. 
 Sources recommended were mainly the main Python docs and Real Python. I'm sure there are a million places including here and various FreeCodeCamp-like places I can practice too. 
@@ -72,8 +73,8 @@ Sources recommended were mainly the main Python docs and Real Python. I'm sure t
 - Filter so only words between `(min_length)` and `(max_length)` are kept (etc as desired)
 - Turn the filtered keys into #'d dictionary
 - Write a `for` loop that runs x times for x words in your passphrase, generating a random number each time and using `join()` to put the words into a phrase.
-
 </details>
+
 **After the quiz, then just expand!** 
 
 (The 'quiz suggestions there gave me a hint but...nothing I don't already know a little bit, and I mean. That's what learning is, is reading a lot of hints until you get how to do it. So. I'm not MAD I got a little spoiled by the suggested syllabus.) 
